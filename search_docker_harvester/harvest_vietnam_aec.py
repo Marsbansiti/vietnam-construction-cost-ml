@@ -122,3 +122,12 @@ def harvest_trang_vang(companies: dict, max_pages_per_cat: int = 20) -> None:
                 print(f"[TrangVang] warn ({url}): {exc}")
                 break
             time.sleep(DELAY_SEC)
+
+
+def write_csv(path: Path, rows: list[dict]) -> None:
+    if not rows:
+        return
+    with path.open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
