@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vietnam Construction Cost ML Estimator</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
+    <!-- Header -->
+    <header class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">Vietnam Construction Cost ML Estimator</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          Powered by live trained <span class="font-mono">RidgeCV</span> weights (<span class="font-mono">n = 107</span> verified 2026 m² benchmarks) &amp; DLS Q1 2026 cost-index forecasts.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">CV R² = 0.919</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">MdAPE = 24.8%</span>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)] text-sm">
+      <button data-tab="predictor" class="tab-btn px-3.5 py-2 rounded-t-lg font-medium border-b-2 border-[var(--primary)] text-[var(--foreground)]">Cost Predictor</button>
+      <button data-tab="benchmarks" class="tab-btn px-3.5 py-2 rounded-t-lg font-medium border-b-2 border-transparent text-[var(--muted-foreground)]">Model Benchmarks</button>
+      <button data-tab="forecast" class="tab-btn px-3.5 py-2 rounded-t-lg font-medium border-b-2 border-transparent text-[var(--muted-foreground)]">DLS 2026 Forecast</button>
+    </nav>
+
+    <!-- TAB 1: PREDICTOR -->
+    <section id="tab-predictor" class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <!-- Controls -->
+        <div class="md:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3.5">
+          <div class="text-sm font-semibold">Project Parameters</div>
+
+          <label class="block space-y-1 text-xs">
+            <span class="text-[var(--muted-foreground)]">Service / Scope</span>
+            <select id="inp-service" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-sm text-[var(--foreground)]"></select>
+          </label>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">Property Type</span>
+              <select id="inp-property" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-sm text-[var(--foreground)]"></select>
+            </label>
+            <label class="block space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">Region / City</span>
+              <select id="inp-region" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-sm text-[var(--foreground)]"></select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">Spec / Finish Tier</span>
+              <select id="inp-tier" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-sm text-[var(--foreground)]">
+                <option value="1">1 — Basic / Modern</option>
+                <option value="2" selected>2 — Mid / Neoclassical</option>
+                <option value="3">3 — High / Luxury / Classical</option>
+              </select>
+            </label>
+            <label class="block space-y-1 text-xs">
+              <span class="text-[var(--muted-foreground)]">Target Quarter (DLS)</span>
+              <select id="inp-quarter" class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-sm text-[var(--foreground)]">
+                <option value="2026_Q1">2026 Q1 (Base ×1.000)</option>
+                <option value="2026_Q2">2026 Q2 (×1.026)</option>
+                <option value="2026_Q3">2026 Q3 (×1.052)</option>
+                <option value="2026_Q4">2026 Q4 (×1.078)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="space-y-1.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">Floor Area (m²)</span>
+              <input id="inp-area-num" type="number" min="10" max="5000" step="5" value="180" class="w-24 text-right rounded border border-[var(--border)] bg-[var(--background)] px-2 py-1 font-mono text-sm" />
+            </div>
+            <input id="inp-area" type="range" min="20" max="1000" step="10" value="180" class="w-full accent-[var(--primary)]" />
+          </div>
+
+          <div class="pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
+            <div>FX Assumption: <span class="font-mono text-[var(--foreground)]">25,900 VND / USD</span></div>
+            <div>Model: <span class="font-mono text-[var(--foreground)]">RidgeCV (α = 0.3162)</span> running exact coefficients in-browser.</div>
+          </div>
+        </div>
+
+        <!-- Prediction Readout -->
+        <div class="md:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">Expected Total Cost</div>
+              <div id="out-total-vnd" class="text-2xl font-bold font-mono tabular-nums mt-1">—</div>
+              <div id="out-total-usd" class="text-sm text-[var(--muted-foreground)] font-mono mt-0.5">—</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">Expected Unit Rate</div>
+              <div id="out-rate-vnd" class="text-2xl font-bold font-mono tabular-nums mt-1">—</div>
+              <div id="out-rate-usd" class="text-sm text-[var(--muted-foreground)] font-mono mt-0.5">—</div>
+            </div>
+          </div>
+
+          <!-- Range Visualization -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-semibold">Prediction Uncertainty Band (VND/m²)</span>
+              <span id="out-esc-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">×1.000</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="relative h-9 rounded-lg bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                <div id="bar-pi80" class="absolute top-1.5 bottom-1.5 rounded bg-[var(--chart-2)]/25 border border-[var(--chart-2)]"></div>
+                <div id="bar-tier" class="absolute top-2.5 bottom-2.5 rounded bg-[var(--primary)]/50"></div>
+                <div id="bar-mid" class="absolute top-0 bottom-0 w-1 bg-[var(--primary)]"></div>
+              </div>
+              <div class="flex justify-between text-[var(--muted-foreground)] font-mono tabular-nums">
+                <span id="lbl-axis-min">—</span>
+                <span id="lbl-axis-mid">—</span>
+                <span id="lbl-axis-max">—</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[var(--border)] text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted-foreground)]">Model tier band (min–max)</span>
+                <span id="out-tier-band" class="font-mono font-medium">—</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[var(--muted-foreground)]">80% Conformal PI</span>
+                <span id="out-pi-band" class="font-mono font-medium">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caveat / Data Note -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">Model Scope Note:</strong> Predictions reflect published 2026 market quotes across Vietnam (<span class="font-mono">n = 107</span> comparable <span class="font-mono">m²</span> rows; LOO-CV <span class="font-mono">MdAPE = 24.6%</span>). Because exact foundation type, floor count, alley width, and BOQ material brands are absent, always pair this estimate with the 80% conformal band for early budgeting.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MODEL BENCHMARKS -->
+    <section id="tab-benchmarks" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">Suite A: 5-Fold Cross-Validation Comparison (Unit-Rate VND/m², Log Target)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Lower RMSE_log &amp; MdAPE is better</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Model</th>
+                <th class="py-2 px-2 text-right font-medium">RMSE (log)</th>
+                <th class="py-2 px-2 text-right font-medium">MAE (log)</th>
+                <th class="py-2 px-2 text-right font-medium">R² (log)</th>
+                <th class="py-2 px-2 text-right font-medium">MdAPE %</th>
+                <th class="py-2 pl-2 text-right font-medium">Within ±30%</th>
+              </tr>
+            </thead>
+            <tbody id="cv-table-body" class="divide-y divide-[var(--border)] font-mono tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-semibold">CV Error Comparison (RMSE log)</h3>
+          <div id="cv-bars" class="space-y-2.5 text-xs"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-semibold">Suite B: DLS Holdout Backtest (Predict 2026 Q1)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Trained on 2025 Q2–Q4 (31 building types), evaluated on unseen 2026 Q1 (actual avg jump: +5.31%).</p>
+          <div id="bt-table" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DLS FORECAST -->
+    <section id="tab-forecast" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">DLS Institutional Cost Index: Historical &amp; Forecast (Mil VND/m²)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Solid = actual DLS Q1 2026 data · Dashed = mean-reverting escalation projection (+7.8% avg Q1→Q4).</p>
+          </div>
+          <select id="fcst-filter" class="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs text-[var(--foreground)]">
+            <option value="key">Key Benchmarks (6 types)</option>
+            <option value="Residential">All Residential</option>
+            <option value="Office">Office &amp; Retail</option>
+          </select>
+        </div>
+        <div id="fcst-chart" class="w-full overflow-x-auto"></div>
+        <div id="fcst-legend" class="flex flex-wrap gap-3 text-xs pt-1"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-1.5">
+        <div class="text-sm font-semibold text-[var(--foreground)]">Generated Files on VM</div>
+        <div class="font-mono space-y-1">
+          <div>/home/antigravity/vietnam_construction_cost_research/ml/train_cost_models.py</div>
+          <div>/home/antigravity/vietnam_construction_cost_research/ml/predict_cost.py</div>
+          <div>/home/antigravity/vietnam_construction_cost_research/ml/artifacts/unit_rate_model.joblib</div>
+          <div>/home/antigravity/vietnam_construction_cost_research/ml/artifacts/dls_forecast_2026.csv</div>
+          <div>/home/antigravity/vietnam_construction_cost_research/ml/artifacts/model_evaluation.json</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const MODEL_DATA = {"fx": 25900.0, "best_model": "RidgeCV (Tuned L2)", "n_rows": 107, "loocv": {"rmse_log": 0.4666, "mae_log": 0.3421, "r2_log": 0.9168, "mdape_pct": 24.6, "mape_pct": 35.31, "within_30pct": 58.9}, "cv": {"Category Median Baseline": {"rmse_log": 0.619, "mae_log": 0.4024, "r2_log": 0.8535, "mdape_pct": 29.45, "mape_pct": 38.51, "within_30pct": 53.3}, "Dummy (Global Median)": {"rmse_log": 1.789, "mae_log": 1.3202, "r2_log": -0.2238, "mdape_pct": 87.08, "mape_pct": 90.39, "within_30pct": 22.4}, "Ridge (L2 Linear)": {"rmse_log": 0.4642, "mae_log": 0.3317, "r2_log": 0.9176, "mdape_pct": 24.07, "mape_pct": 33.88, "within_30pct": 57.0}, "RidgeCV (Tuned L2)": {"rmse_log": 0.4609, "mae_log": 0.3301, "r2_log": 0.9188, "mdape_pct": 24.75, "mape_pct": 33.46, "within_30pct": 57.0}, "ElasticNet": {"rmse_log": 0.5034, "mae_log": 0.365, "r2_log": 0.9031, "mdape_pct": 25.49, "mape_pct": 40.14, "within_30pct": 55.1}, "RandomForest": {"rmse_log": 0.5172, "mae_log": 0.376, "r2_log": 0.8977, "mdape_pct": 23.54, "mape_pct": 41.06, "within_30pct": 58.9}, "ExtraTrees": {"rmse_log": 0.5304, "mae_log": 0.3796, "r2_log": 0.8924, "mdape_pct": 25.3, "mape_pct": 42.5, "within_30pct": 55.1}, "GradientBoosting": {"rmse_log": 0.5022, "mae_log": 0.3568, "r2_log": 0.9036, "mdape_pct": 21.97, "mape_pct": 39.14, "within_30pct": 60.7}}, "ridge": {"feature_names": ["category_group_Architecture Design", "category_group_Carpentry / Joinery", "category_group_Commercial Fit-Out (Cafe/F&B)", "category_group_Commercial Fit-Out (Office)", "category_group_Commercial Renovation (Office)", "category_group_Interior Design", "category_group_Interior Execution (Turnkey)", "category_group_Permit Dossier", "category_group_Rough Construction", "category_group_Trade: Brickwork", "category_group_Trade: Ceiling", "category_group_Trade: Demolition", "category_group_Trade: Doors", "category_group_Trade: MEP", "category_group_Trade: Painting", "category_group_Trade: Plastering", "category_group_Trade: Structural", "category_group_Trade: Tiling", "category_group_Trade: Waterproofing", "category_group_Turnkey Construction", "category_group_Turnkey Renovation", "property_class_Apartment", "property_class_Cafe/F&B", "property_class_General Residential", "property_class_Hotel/Resort", "property_class_Office", "property_class_Permit", "property_class_Townhouse", "property_class_Trade Work", "property_class_Villa", "region_Da Nang", "region_HCMC", "region_HCMC/Hanoi", "region_Hanoi", "region_Nationwide", "tier_score", "is_design_only", "is_turnkey", "is_commercial", "is_trade"], "cat_cols": ["category_group", "property_class", "region"], "num_cols": ["tier_score", "is_design_only", "is_turnkey", "is_commercial", "is_trade"], "num_mean": [1.906542, 0.439252, 0.17757, 0.084112, 0.233645], "num_scale": [0.848668, 0.496296, 0.38215, 0.277556, 0.423149], "mid_intercept": 13.439331, "mid_coef": [-0.01724, 0.180867, -0.459967, 0.417482, 0.144761, 0.075193, 0.251273, -0.653471, 0.459975, 0.104161, -0.259348, -0.602476, 1.450278, 0.028182, -1.139768, -0.508032, 0.787104, -0.214489, 0.095171, 0.206713, -0.346369, 0.123161, 0.103671, 0.106734, 0.255267, -0.098985, -0.653471, 0.160143, -0.259218, 0.262698, 0.209794, -0.039955, -0.019729, 0.066496, -0.216607, 0.15254, -1.199925, 0.292078, 0.368487, -0.612592], "min_intercept": 13.233964, "min_coef": [0.023686, 0.200509, -0.461482, 0.289522, 0.274533, -0.075013, 0.035611, -0.540146, 0.467839, 0.23854, -0.231242, -0.440959, 1.152423, 0.00575, -1.098555, -0.338436, 0.660121, -0.25502, 0.032799, 0.347385, -0.287867, 0.08409, -0.145941, 0.120561, 0.375568, -0.060022, -0.540146, 0.198458, -0.274579, 0.24201, 0.149435, 0.038358, -0.178203, 0.196537, -0.206127, 0.151918, -1.191773, 0.248929, 0.369561, -0.648894], "max_intercept": 13.575094, "max_coef": [-0.050095, 0.14608, -0.362166, 0.467284, -0.004812, 0.18086, 0.371457, -0.720833, 0.463915, -0.007081, -0.25167, -0.718409, 1.563477, 0.05573, -1.096709, -0.602437, 0.816496, -0.154726, 0.151436, 0.125121, -0.372917, 0.156313, 0.243089, 0.127966, 0.100702, -0.081724, -0.720833, 0.139812, -0.243894, 0.278567, 0.218148, -0.082845, 0.1085, -0.020457, -0.223345, 0.153494, -1.188944, 0.323591, 0.36139, -0.576378], "alpha_mid": 0.3162, "conformal_q10_log": -0.5596, "conformal_q90_log": 0.4559}, "categories": ["Architecture Design", "Carpentry / Joinery", "Commercial Fit-Out (Cafe/F&B)", "Commercial Fit-Out (Office)", "Commercial Renovation (Office)", "Interior Design", "Interior Execution (Turnkey)", "Permit Dossier", "Rough Construction", "Trade: Brickwork", "Trade: Ceiling", "Trade: Demolition", "Trade: Doors", "Trade: MEP", "Trade: Painting", "Trade: Plastering", "Trade: Structural", "Trade: Tiling", "Trade: Waterproofing", "Turnkey Construction", "Turnkey Renovation"], "properties": ["Apartment", "Cafe/F&B", "General Residential", "Hotel/Resort", "Office", "Permit", "Townhouse", "Trade Work", "Villa"], "regions": ["Da Nang", "HCMC", "HCMC/Hanoi", "Hanoi", "Nationwide"], "esc": {"2026_Q1": 1.0, "2026_Q2": 1.0259, "2026_Q3": 1.0519, "2026_Q4": 1.0784}, "bt": {"Naive Persistence (Q4=Q1)": {"rmse_mil_vnd": 1.364, "mae_mil_vnd": 1.251, "mape_pct": 5.04}, "Trailing Avg Growth (Q2-Q4)": {"rmse_mil_vnd": 1.04, "mae_mil_vnd": 0.95, "mape_pct": 3.81}, "Last-Quarter Momentum (Q3->Q4)": {"rmse_mil_vnd": 0.755, "mae_mil_vnd": 0.679, "mape_pct": 2.67}, "Pooled Ridge Log-Growth": {"rmse_mil_vnd": 1.224, "mae_mil_vnd": 1.126, "mape_pct": 4.55}}, "dls_summary": [{"label": "Mid Rise (Middle)", "sector": "Residential (Full Fit-Out)", "vals": [15.81, 15.83, 16.2, 17.07, 17.49, 17.91, 18.33]}, {"label": "Mid Rise (High-end)", "sector": "Residential (Full Fit-Out)", "vals": [21.42, 21.44, 21.95, 23.13, 23.7, 24.28, 24.87]}, {"label": "High Rise (Middle)", "sector": "Residential (Full Fit-Out)", "vals": [16.78, 16.8, 17.2, 18.11, 18.56, 19.01, 19.47]}, {"label": "High Rise (High-end)", "sector": "Residential (Full Fit-Out)", "vals": [25.5, 25.54, 26.15, 27.59, 28.29, 28.98, 29.68]}, {"label": "Terraced House Shell & Core", "sector": "Residential Low-Rise", "vals": [9.52, 9.5, 9.81, 10.37, 10.69, 11.03, 11.38]}, {"label": "Terraced House Full Fit-Out", "sector": "Residential Low-Rise", "vals": [15.74, 15.72, 16.1, 16.9, 17.31, 17.72, 18.15]}, {"label": "Detached Villa Shell & Core", "sector": "Residential Low-Rise", "vals": [13.61, 13.58, 14.01, 14.81, 15.26, 15.73, 16.22]}, {"label": "Detached Villa Full Fit-Out", "sector": "Residential Low-Rise", "vals": [22.44, 22.4, 22.94, 24.1, 24.68, 25.28, 25.88]}, {"label": "Office Mid Rise (Middle)", "sector": "Office & Retail", "vals": [18.98, 19.02, 19.48, 20.51, 21.03, 21.55, 22.07]}, {"label": "Office High Rise (Middle)", "sector": "Office & Retail", "vals": [20.86, 20.9, 21.42, 22.59, 23.18, 23.76, 24.36]}, {"label": "Office High Rise (High-end)", "sector": "Office & Retail", "vals": [26.36, 26.43, 27.09, 28.6, 29.35, 30.1, 30.86]}, {"label": "Retail Malls (Middle)", "sector": "Office & Retail", "vals": [18.23, 18.27, 18.72, 19.74, 20.25, 20.76, 21.28]}, {"label": "Warehouse (Single story)", "sector": "Industrial", "vals": [7.51, 7.52, 7.72, 8.14, 8.36, 8.58, 8.81]}, {"label": "Budget City Hotel (3-Star)", "sector": "Hotel / Resort", "vals": [33.97, 34.03, 34.73, 36.44, 37.25, 38.04, 38.84]}]};
+
+    // Populate selects
+    const svcEl = document.getElementById("inp-service");
+    const propEl = document.getElementById("inp-property");
+    const regEl = document.getElementById("inp-region");
+    const tierEl = document.getElementById("inp-tier");
+    const qtrEl = document.getElementById("inp-quarter");
+    const areaRange = document.getElementById("inp-area");
+    const areaNum = document.getElementById("inp-area-num");
+
+    MODEL_DATA.categories.forEach(c => {
+      const opt = new Option(c, c, false, c === "Turnkey Renovation");
+      svcEl.add(opt);
+    });
+    MODEL_DATA.properties.forEach(p => {
+      const opt = new Option(p, p, false, p === "Townhouse");
+      propEl.add(opt);
+    });
+    MODEL_DATA.regions.forEach(r => {
+      const opt = new Option(r, r, false, r === "HCMC");
+      regEl.add(opt);
+    });
+
+    function fmtVndShort(v) {
+      if (v >= 1e9) return (v / 1e9).toFixed(2) + "B VND";
+      if (v >= 1e6) return (v / 1e6).toFixed(1) + "M VND";
+      return Math.round(v / 1e3).toLocaleString("en-US") + "k VND";
+    }
+    function fmtRate(v) {
+      return Math.round(v / 1000) * 1000;
+    }
+
+    function predictRidgeLog(intercept, coef, service, prop, region, tier) {
+      const r = MODEL_DATA.ridge;
+      const numVals = [
+        Number(tier),
+        ["Architecture Design", "Interior Design", "Permit Dossier"].includes(service) ? 1 : 0,
+        (service.includes("Turnkey") || service.includes("Execution")) ? 1 : 0,
+        service.includes("Commercial") ? 1 : 0,
+        service.startsWith("Trade:") ? 1 : 0,
+      ];
+      let sum = intercept;
+      r.feature_names.forEach((fn, i) => {
+        if (fn === `category_group_${service}`) sum += coef[i];
+        else if (fn === `property_class_${prop}`) sum += coef[i];
+        else if (fn === `region_${region}`) sum += coef[i];
+        else {
+          const ni = r.num_cols.indexOf(fn);
+          if (ni !== -1) {
+            const z = (numVals[ni] - r.num_mean[ni]) / r.num_scale[ni];
+            sum += coef[i] * z;
+          }
+        }
+      });
+      return sum;
+    }
+
+    function updatePrediction() {
+      const service = svcEl.value;
+      const prop = propEl.value;
+      const region = regEl.value;
+      const tier = Number(tierEl.value);
+      const qtr = qtrEl.value;
+      const area = Math.max(1, Number(areaNum.value) || 100);
+      const esc = MODEL_DATA.esc[qtr] || 1.0;
+      const r = MODEL_DATA.ridge;
+
+      const lMid = predictRidgeLog(r.mid_intercept, r.mid_coef, service, prop, region, tier);
+      const lMin = predictRidgeLog(r.min_intercept, r.min_coef, service, prop, region, tier);
+      const lMax = predictRidgeLog(r.max_intercept, r.max_coef, service, prop, region, tier);
+
+      const midRate = Math.exp(lMid) * esc;
+      const minRate = Math.min(midRate, Math.exp(lMin) * esc);
+      const maxRate = Math.max(midRate, Math.exp(lMax) * esc);
+      const piLo = Math.exp(lMid + r.conformal_q10_log) * esc;
+      const piHi = Math.exp(lMid + r.conformal_q90_log) * esc;
+
+      const totalMid = midRate * area;
+      document.getElementById("out-total-vnd").textContent = fmtVndShort(totalMid);
+      document.getElementById("out-total-usd").textContent = "≈ USD " + Math.round(totalMid / MODEL_DATA.fx).toLocaleString("en-US");
+      document.getElementById("out-rate-vnd").textContent = fmtRate(midRate).toLocaleString("en-US") + " /m²";
+      document.getElementById("out-rate-usd").textContent = "≈ USD " + Math.round(midRate / MODEL_DATA.fx).toLocaleString("en-US") + " /m²";
+      document.getElementById("out-esc-badge").textContent = `${qtr.replace("_", " ")} (×${esc.toFixed(3)})`;
+      document.getElementById("out-tier-band").textContent = `${fmtVndShort(minRate)} – ${fmtVndShort(maxRate)}`;
+      document.getElementById("out-pi-band").textContent = `${fmtVndShort(piLo)} – ${fmtVndShort(piHi)}`;
+
+      const axMin = Math.min(piLo, minRate) * 0.85;
+      const axMax = Math.max(piHi, maxRate) * 1.12;
+      const pct = v => Math.max(0, Math.min(100, ((v - axMin) / (axMax - axMin)) * 100));
+
+      const barPi = document.getElementById("bar-pi80");
+      barPi.style.left = pct(piLo) + "%";
+      barPi.style.width = Math.max(2, pct(piHi) - pct(piLo)) + "%";
+
+      const barTier = document.getElementById("bar-tier");
+      barTier.style.left = pct(minRate) + "%";
+      barTier.style.width = Math.max(1.5, pct(maxRate) - pct(minRate)) + "%";
+
+      document.getElementById("bar-mid").style.left = `calc(${pct(midRate)}% - 2px)`;
+      document.getElementById("lbl-axis-min").textContent = fmtVndShort(axMin);
+      document.getElementById("lbl-axis-mid").textContent = "Expected: " + fmtVndShort(midRate);
+      document.getElementById("lbl-axis-max").textContent = fmtVndShort(axMax);
+    }
+
+    [svcEl, propEl, regEl, tierEl, qtrEl].forEach(el => el.addEventListener("change", updatePrediction));
+    areaRange.addEventListener("input", () => { areaNum.value = areaRange.value; updatePrediction(); });
+    areaNum.addEventListener("input", () => { areaRange.value = Math.min(1000, Math.max(20, Number(areaNum.value) || 20)); updatePrediction(); });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          const active = b.dataset.tab === target;
+          b.classList.toggle("border-[var(--primary)]", active);
+          b.classList.toggle("text-[var(--foreground)]", active);
+          b.classList.toggle("border-transparent", !active);
+          b.classList.toggle("text-[var(--muted-foreground)]", !active);
+        });
+        ["predictor", "benchmarks", "forecast"].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
+        });
+        if (target === "forecast") renderForecast();
+      });
+    });
+
+    // Render Benchmarks
+    function renderBenchmarks() {
+      const sorted = Object.entries(MODEL_DATA.cv).sort((a, b) => a[1].rmse_log - b[1].rmse_log);
+      const tbody = document.getElementById("cv-table-body");
+      tbody.innerHTML = sorted.map(([name, m], idx) => `
+        <tr class="${idx === 0 ? 'bg-[var(--primary)]/10 font-semibold' : ''}">
+          <td class="py-2 pr-3 font-sans">${name}${idx === 0 ? ' ★' : ''}</td>
+          <td class="py-2 px-2 text-right">${m.rmse_log.toFixed(4)}</td>
+          <td class="py-2 px-2 text-right">${m.mae_log.toFixed(4)}</td>
+          <td class="py-2 px-2 text-right">${m.r2_log.toFixed(3)}</td>
+          <td class="py-2 px-2 text-right">${m.mdape_pct.toFixed(1)}%</td>
+          <td class="py-2 pl-2 text-right">${m.within_30pct.toFixed(1)}%</td>
+        </tr>`).join("");
+
+      const maxRmse = Math.max(...sorted.map(([, m]) => m.rmse_log));
+      document.getElementById("cv-bars").innerHTML = sorted.map(([name, m], idx) => `
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span>${name}</span>
+            <span class="font-mono">${m.rmse_log.toFixed(4)}</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${(m.rmse_log / maxRmse * 100).toFixed(1)}%; background:${idx === 0 ? 'var(--primary)' : 'var(--chart-3)'}"></div>
+          </div>
+        </div>`).join("");
+
+      const btSorted = Object.entries(MODEL_DATA.bt).sort((a, b) => a[1].rmse_mil_vnd - b[1].rmse_mil_vnd);
+      document.getElementById("bt-table").innerHTML = btSorted.map(([name, m], idx) => `
+        <div class="flex items-center justify-between py-2 px-2.5 rounded-lg ${idx === 0 ? 'bg-[var(--primary)]/10 border border-[var(--primary)]/30' : 'bg-[var(--background)]'}">
+          <span>${name}${idx === 0 ? ' ★' : ''}</span>
+          <span class="font-mono">RMSE ${m.rmse_mil_vnd.toFixed(3)} · MAPE ${m.mape_pct.toFixed(2)}%</span>
+        </div>`).join("");
+    }
+
+    // Render DLS Forecast SVG Chart
+    const CHART_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--chart-6)"];
+    const QUARTERS = ["25 Q2", "25 Q3", "25 Q4", "26 Q1", "26 Q2*", "26 Q3*", "26 Q4*"];
+    function renderForecast() {
+      const mode = document.getElementById("fcst-filter").value;
+      let series = MODEL_DATA.dls_summary;
+      if (mode === "key") {
+        const keep = ["Warehouse (Single story)", "Terraced House Shell & Core", "Mid Rise (Middle)", "Detached Villa Full Fit-Out", "Office High Rise (High-end)", "Budget City Hotel (3-Star)"];
+        series = series.filter(s => keep.includes(s.label));
+      } else if (mode === "Residential") {
+        series = series.filter(s => s.sector.includes("Residential")).slice(0, 6);
+      } else {
+        series = series.filter(s => s.sector.includes("Office")).slice(0, 6);
+      }
+
+      const w = 720, h = 290, padL = 50, padR = 24, padT = 18, padB = 34;
+      const allV = series.flatMap(s => s.vals);
+      const minV = Math.floor(Math.min(...allV) * 0.9);
+      const maxV = Math.ceil(Math.max(...allV) * 1.06);
+      const x = i => padL + (i / (QUARTERS.length - 1)) * (w - padL - padR);
+      const y = v => padT + (1 - (v - minV) / (maxV - minV)) * (h - padT - padB);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[560px] h-auto">`;
+      // Grid
+      for (let g = 0; g <= 4; g++) {
+        const gv = minV + (g / 4) * (maxV - minV);
+        const gy = y(gv);
+        svg += `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="var(--border)" stroke-width="1" />`;
+        svg += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${gv.toFixed(0)}</text>`;
+      }
+      // Forecast separator
+      const fxSplit = x(3);
+      svg += `<rect x="${fxSplit}" y="${padT}" width="${w - padR - fxSplit}" height="${h - padT - padB}" fill="var(--primary)" fill-opacity="0.06" />`;
+      svg += `<line x1="${fxSplit}" y1="${padT}" x2="${fxSplit}" y2="${h - padB}" stroke="var(--muted-foreground)" stroke-dasharray="4 4" stroke-width="1" />`;
+      QUARTERS.forEach((ql, i) => {
+        svg += `<text x="${x(i)}" y="${h - 10}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${ql}</text>`;
+      });
+
+      series.forEach((s, si) => {
+        const col = CHART_COLORS[si % CHART_COLORS.length];
+        const histPts = s.vals.slice(0, 4).map((v, i) => `${x(i)},${y(v)}`).join(" ");
+        const fcstPts = s.vals.slice(3).map((v, i) => `${x(i + 3)},${y(v)}`).join(" ");
+        svg += `<polyline fill="none" stroke="${col}" stroke-width="2.2" points="${histPts}" />`;
+        svg += `<polyline fill="none" stroke="${col}" stroke-width="2.2" stroke-dasharray="5 4" points="${fcstPts}" />`;
+        s.vals.forEach((v, i) => {
+          svg += `<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="${col}"><title>${s.label} (${QUARTERS[i]}): ${v.toFixed(2)} Mil VND/m²</title></circle>`;
+        });
+      });
+      svg += `</svg>`;
+      document.getElementById("fcst-chart").innerHTML = svg;
+      document.getElementById("fcst-legend").innerHTML = series.map((s, si) =>
+        `<span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]"><span class="w-2.5 h-2.5 rounded-full" style="background:${CHART_COLORS[si % CHART_COLORS.length]}"></span>${s.label} (${s.vals[3]} → ${s.vals[6]})</span>`
+      ).join("");
+    }
+    document.getElementById("fcst-filter").addEventListener("change", renderForecast);
+
+    updatePrediction();
+    renderBenchmarks();
+    renderForecast();
+  </script>
+</body>
+</html>
