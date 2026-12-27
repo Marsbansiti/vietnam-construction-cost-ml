@@ -178,6 +178,16 @@ Mô hình được đánh giá hoàn toàn bằng **kiểm định chéo 5-Fold 
 
 ![Biểu đồ kiểm định chéo 5-fold cho thấy RidgeCV đạt sai số RMSE log thấp nhất 0,4609, tốt hơn 25,5% so với baseline trung vị nhóm.](assets/chart_model_cv_benchmark.png)
 
+### Biểu đồ chẩn đoán Machine Learning (matplotlib)
+
+![Biểu đồ phân tán so sánh đơn giá thực tế và dự đoán từ kiểm định chéo 5-fold của RidgeCV kèm vùng sai số ±30%.](assets/ml_actual_vs_predicted.png)
+
+![Biểu đồ chẩn đoán phần dư RidgeCV gồm phần dư theo giá dự đoán kèm khoảng Conformal 80% và phân phối sai số chuẩn.](assets/ml_residuals_diagnostics.png)
+
+![Biểu đồ cột ngang 14 hệ số log và hệ số nhân tác động mạnh nhất đến đơn giá VNĐ/m² trong mô hình RidgeCV.](assets/ml_feature_coefficients.png)
+
+![Đường học mô hình RidgeCV so sánh sai số RMSE huấn luyện và kiểm định chéo 5-fold theo số lượng mẫu.](assets/ml_learning_curve.png)
+
 | Mô hình Suite B (Holdout `Q1 2026`, 31 loại công trình) | RMSE (Triệu VNĐ/m²) | MAE | MAPE % |
 | --- | ---: | ---: | ---: |
 | **Last-Quarter Momentum (`Q3→Q4`) ★** | **0,755** | **0,679** | **2,67%** |
@@ -202,9 +212,10 @@ cd ml
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt matplotlib pillow
 .\.venv\Scripts\python.exe train_cost_models.py
 .\.venv\Scripts\python.exe ..\docs\generate_assets.py
+.\.venv\Scripts\python.exe ..\docs\generate_ml_charts.py
 ```
 
-Quá trình huấn luyện sẽ cập nhật `ml/artifacts/unit_rate_model.joblib`, `model_evaluation.json`, `unit_rate_training_clean.csv` và `dls_forecast_2026.csv`. Script đồ họa sẽ tái tạo toàn bộ 5 biểu đồ PNG và `assets/project_explainer.gif`.
+Quá trình huấn luyện sẽ cập nhật `ml/artifacts/unit_rate_model.joblib`, `model_evaluation.json`, `unit_rate_training_clean.csv` và `dls_forecast_2026.csv`. Các script đồ họa sẽ tái tạo toàn bộ 9 biểu đồ PNG và `assets/project_explainer.gif`.
 
 | Đọc theo mã nguồn | Tệp |
 | --- | --- |
@@ -212,7 +223,7 @@ Quá trình huấn luyện sẽ cập nhật `ml/artifacts/unit_rate_model.jobli
 | Thu thập trên 1.000+ công ty | [harvest_vietnam_aec.py](search_docker_harvester/harvest_vietnam_aec.py) · [dorks_vietnam_aec.txt](search_docker_harvester/dorks_vietnam_aec.txt) · [docker-compose.yml](search_docker_harvester/docker-compose.yml) |
 | Huấn luyện, kiểm thử & dự báo | [train_cost_models.py](ml/train_cost_models.py) · [model_evaluation.json](ml/artifacts/model_evaluation.json) · [dls_forecast_2026.csv](ml/artifacts/dls_forecast_2026.csv) |
 | Dự đoán CLI & giao diện web | [predict_cost.py](ml/predict_cost.py) · [dashboard/index.html](dashboard/index.html) |
-| Tái tạo biểu đồ & ảnh GIF | [generate_assets.py](docs/generate_assets.py) · [assets/](assets/) |
+| Tái tạo biểu đồ & ảnh GIF | [generate_assets.py](docs/generate_assets.py) · [generate_ml_charts.py](docs/generate_ml_charts.py) · [assets/](assets/) |
 
 > [!IMPORTANT]
 > Kết quả chỉ phục vụ lập ngân sách sơ bộ và nghiên cứu. Hãy luôn đối chiếu kết cấu, loại móng, tiêu chuẩn MEP và điều kiện mặt bằng với kỹ sư dự toán hoặc nhà thầu có chứng chỉ trước khi ký hợp đồng.

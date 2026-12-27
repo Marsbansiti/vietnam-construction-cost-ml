@@ -178,6 +178,16 @@ Models were evaluated strictly on out-of-fold **5-fold cross-validation** (and v
 
 ![5-fold CV comparison chart showing RidgeCV achieving the lowest RMSE log error at 0.4609, 25.5% better than the category median baseline.](assets/chart_model_cv_benchmark.png)
 
+### Machine learning diagnostic plots (matplotlib)
+
+![RidgeCV actual vs predicted unit rates scatter plot from 5-fold out-of-fold CV with a shaded plus or minus 30 percent band.](assets/ml_actual_vs_predicted.png)
+
+![RidgeCV residual diagnostics showing residuals vs predicted values with 80 percent conformal bands and the residual histogram with normal fit.](assets/ml_residuals_diagnostics.png)
+
+![Diverging horizontal bar chart of the top 14 RidgeCV log coefficients and multiplicative effects on VND per square metre.](assets/ml_feature_coefficients.png)
+
+![RidgeCV learning curve comparing training RMSE and 5-fold CV RMSE across increasing sample sizes.](assets/ml_learning_curve.png)
+
 | Suite B Forecaster (Holdout `2026 Q1`, 31 types) | RMSE (Mil VND/m²) | MAE | MAPE % |
 | --- | ---: | ---: | ---: |
 | **Last-Quarter Momentum (`Q3→Q4`) ★** | **0.755** | **0.679** | **2.67%** |
@@ -202,9 +212,10 @@ cd ml
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt matplotlib pillow
 .\.venv\Scripts\python.exe train_cost_models.py
 .\.venv\Scripts\python.exe ..\docs\generate_assets.py
+.\.venv\Scripts\python.exe ..\docs\generate_ml_charts.py
 ```
 
-Training refreshes `ml/artifacts/unit_rate_model.joblib`, `model_evaluation.json`, `unit_rate_training_clean.csv` and `dls_forecast_2026.csv`. The asset script regenerates all five PNG charts and `assets/project_explainer.gif`.
+Training refreshes `ml/artifacts/unit_rate_model.joblib`, `model_evaluation.json`, `unit_rate_training_clean.csv` and `dls_forecast_2026.csv`. The asset scripts regenerate all nine PNG charts and `assets/project_explainer.gif`.
 
 | Follow the code | Files |
 | --- | --- |
@@ -212,7 +223,7 @@ Training refreshes `ml/artifacts/unit_rate_model.joblib`, `model_evaluation.json
 | Discover 1,000+ firms | [harvest_vietnam_aec.py](search_docker_harvester/harvest_vietnam_aec.py) · [dorks_vietnam_aec.txt](search_docker_harvester/dorks_vietnam_aec.txt) · [docker-compose.yml](search_docker_harvester/docker-compose.yml) |
 | Train, validate and forecast | [train_cost_models.py](ml/train_cost_models.py) · [model_evaluation.json](ml/artifacts/model_evaluation.json) · [dls_forecast_2026.csv](ml/artifacts/dls_forecast_2026.csv) |
 | Run CLI & web inference | [predict_cost.py](ml/predict_cost.py) · [dashboard/index.html](dashboard/index.html) |
-| Regenerate charts & GIF | [generate_assets.py](docs/generate_assets.py) · [assets/](assets/) |
+| Regenerate charts & GIF | [generate_assets.py](docs/generate_assets.py) · [generate_ml_charts.py](docs/generate_ml_charts.py) · [assets/](assets/) |
 
 > [!IMPORTANT]
 > Use estimates for early budgeting and research only. Always verify structural scope, foundations, MEP specifications and site conditions with a licensed Vietnamese quantity surveyor or contractor before signing a contract.
