@@ -65,6 +65,22 @@ def harvest_searxng(dorks: list[str], domains: dict) -> None:
                 results = resp.json().get("results", [])
                 if not results:
                     break
+                for r in results:
+                    url = r.get("url", "")
+                    if not url:
+                        continue
+                    dom = urllib.parse.urlparse(url).netloc.lower().replace("www.", "")
+                    if not dom or any(dom.endswith(s) for s in SKIP_DOMAINS):
+                        continue
+                    if dom not in domains:
+                        domains[dom] = {
+                            "domain": dom,
+                            "title": (r.get("title") or "").strip()[:160],
+                            "url": url,
+                            "snippet": (r.get("content") or "").replace("\n", " ").strip()[:240],
+                            "has_pricing_signal": "Yes" if any(k in url.lower() for k in ("bao-gia", "bang-gia", "don-gia", "cost", "pricing")) else "No",
+                            "source_dork": dork,
+                        }
             except Exception as exc:
                 print(f"[SearXNG] warn ({dork[:40]} p{page}): {exc}")
                 break
