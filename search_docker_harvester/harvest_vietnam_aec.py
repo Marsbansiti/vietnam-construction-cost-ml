@@ -131,3 +131,23 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
+
+
+def main() -> None:
+    domains: dict[str, dict] = {}
+    companies: dict[str, dict] = {}
+
+    dorks = load_dorks()
+    print(f"Loaded {len(dorks)} search dorks. Running SearXNG discovery...")
+    harvest_searxng(dorks, domains)
+    write_csv(OUT_DIR / "searxng_vietnam_websites.csv", list(domains.values()))
+    print(f"Saved {len(domains)} unique domains -> output/searxng_vietnam_websites.csv")
+
+    print(f"Harvesting Trang Vang Viet Nam categories (target={TARGET_COMPANIES})...")
+    harvest_trang_vang(companies)
+    write_csv(OUT_DIR / "trang_vang_companies.csv", list(companies.values()))
+    print(f"Saved {len(companies)} unique companies -> output/trang_vang_companies.csv")
+
+
+if __name__ == "__main__":
+    main()
