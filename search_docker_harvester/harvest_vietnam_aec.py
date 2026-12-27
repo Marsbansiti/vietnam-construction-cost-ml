@@ -38,3 +38,13 @@ SKIP_DOMAINS = {
     "facebook.com", "youtube.com", "tiktok.com", "instagram.com",
     "pinterest.com", "linkedin.com", "wikipedia.org", "shopee.vn", "lazada.vn"
 }
+
+
+def load_dorks() -> list[str]:
+    if not DORKS_FILE.exists():
+        return []
+    return [
+        ln.strip()
+        for ln in DORKS_FILE.read_text(encoding="utf-8").splitlines()
+        if ln.strip() and not ln.strip().startswith("#")
+    ]
