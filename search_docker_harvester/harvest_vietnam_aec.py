@@ -48,3 +48,24 @@ def load_dorks() -> list[str]:
         for ln in DORKS_FILE.read_text(encoding="utf-8").splitlines()
         if ln.strip() and not ln.strip().startswith("#")
     ]
+
+
+def harvest_searxng(dorks: list[str], domains: dict) -> None:
+    session = requests.Session()
+    for dork in dorks:
+        for page in (1, 2, 3):
+            try:
+                resp = session.get(
+                    f"{SEARXNG_URL}/search",
+                    params={"q": dork, "format": "json", "pageno": page, "language": "vi"},
+                    headers=HEADERS,
+                    timeout=20,
+                )
+                resp.raise_for_status()
+                results = resp.json().get("results", [])
+                if not results:
+                    break
+            except Exception as exc:
+                print(f"[SearXNG] warn ({dork[:40]} p{page}): {exc}")
+                break
+            time.sleep(DELAY_SEC)
