@@ -1,0 +1,40 @@
+﻿type,description,unit,2025_Q2,2025_Q3,2025_Q4,2026_Q1,change_note
+Labour,General Worker (unskilled),VND/day,476000,550000,550000,565000,
+Labour,Concreter,VND/day,636000,700000,720000,760000,
+Labour,Bar Bender and Fixer,VND/day,720000,740000,770000,820000,
+Labour,Carpenter (formwork),VND/day,888000,900000,950000,1020000,
+Labour,Metal Worker,VND/day,740000,820000,820000,880000,
+Labour,Brick layer,VND/day,666000,740000,740000,820000,
+Labour,Plumber,VND/day,666000,750000,750000,800000,
+Labour,Electrical Fitter (incl. Electrician),VND/day,733000,750000,800000,860000,
+Labour,Truck driver (truck operated as plant),VND/day,800000,800000,850000,950000,
+Labour,Plant operator under 10 BHP,VND/day,1065000,1150000,1150000,1250000,
+Material,Rebar R6/8 CB240,VND/kg,,,,15400,+7.3%
+Material,Rebar D10 CB400/500,VND/kg,,,,15300,+7.7%
+Material,Rebar D12-22 CB400/500,VND/kg,,,,15100,+7.9%
+Material,Rebar D25-32 CB400/500,VND/kg,,,,15100,+7.9%
+Material,Shaped Steel Fy 245,VND/kg,,,,20550,+8.4%
+Material,Tendon Rod 12.7mm,VND/kg,,,,28750,+7.3%
+Material,Concrete B15,VND/m3,,,,1370370,+8.8%
+Material,Concrete B25,VND/m3,,,,1509259,+7.2%
+Material,Concrete B30,VND/m3,,,,1555556,+6.3%
+Material,Portland cement PC30/40,VND/bag,,,,68500,+5.4%
+Material,AAC Block 600x200x75,VND/pcs,,,,22200,+2.8%
+Material,Concrete Block 390x190x90,VND/pcs,,,,6611,+5.0%
+Material,Clay Brick 180x80x80,VND/pcs,,,,1787,+18.4%
+Material,Fill sand (river source),VND/m3,,,,485000,+9.0%
+Material,Aggregate D20mm,VND/m3,,,,655000,+15.9%
+Material,Aggregate D40mm,VND/m3,,,,615000,+12.8%
+Material,Porcelain floor tile 600x600,VND/m2,,,,404854,+5.0%
+Material,Porcelain floor tile 800x800,VND/m2,,,,388278,+5.0%
+Material,Marble stone 18mm thickness,VND/m2,,,,2450000,+16.7%
+Material,Emulsion Paint Jotun (18L can),VND/can,,,,982800,-7.5%
+Material,Clear Glass 8mm thickness,VND/m2,,,,311850,+5.0%
+Material,Tempered Glass 10mm thickness,VND/m2,,,,682500,+5.0%
+MEP,Air Conditioner Unit 2.0HP Inverter,VND/set,,,,27463046,+11.3%
+MEP,Circuit Breaker 63A / 3P,VND/pcs,,,,1804096,+10.9%
+MEP,Power Cable 50mm2/1core/0.4kV,VND/m,,,,238186,+17.9%
+MEP,Lighting Fixture 12W ceiling conceal,VND/pcs,,,,596070,+1.8%
+MEP,Plastic Pipe uPVC DN50/PN10,VND/m,,,,59698,+14.2%
+MEP,Plastic Pipe PPR DN50/PN20,VND/m,,,,316676,+13.4%
+MEP,Copper Pipe DN50/1.5,VND/m,,,,1037253,+13.0%
