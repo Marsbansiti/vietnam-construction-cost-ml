@@ -1,0 +1,59 @@
+# Vietnamese Architecture, Interior Design, Renovation & Construction Search Dorks
+# Use with SearXNG (via docker-compose), Google/Bing, or harvest_vietnam_aec.py
+
+# --- 1. Interior Design & Fit-Out Pricing ---
+inurl:bao-gia "thiết kế thi công nội thất" "VNĐ/m2" 2026
+inurl:bang-gia "thi công nội thất trọn gói" chung cư 2026
+inurl:bao-gia "nội thất gỗ công nghiệp" "An Cường" tủ bếp 2026
+"báo giá thiết kế nội thất" "TP.HCM" "đ/m2" OR "VNĐ/m2"
+"báo giá thiết kế nội thất" "Hà Nội" "đ/m2" OR "VNĐ/m2"
+"báo giá thiết kế nội thất" "Đà Nẵng" "đ/m2" OR "VNĐ/m2"
+"xưởng sản xuất nội thất trực tiếp" "báo giá" 2026
+"báo giá nội thất văn phòng" "m2" Việt Nam 2026
+"báo giá thiết kế thi công quán cafe" trọn gói 2026
+"báo giá thiết kế thi công nhà hàng" OR "showroom" OR "spa" 2026
+
+# --- 2. Architecture Design & New House Construction ---
+inurl:bao-gia "thiết kế kiến trúc" "biệt thự" "nhà phố" 2026
+inurl:bao-gia "xây nhà trọn gói" "phần thô" "hoàn thiện" 2026
+inurl:don-gia "xây dựng phần thô" "VNĐ/m2" 2026
+"báo giá xây nhà trọn gói" "TP.HCM" 2026
+"báo giá xây nhà trọn gói" "Hà Nội" 2026
+"báo giá xây nhà trọn gói" "Đà Nẵng" 2026
+"báo giá xây nhà trọn gói" "Bình Dương" OR "Đồng Nai" 2026
+"báo giá xây nhà trọn gói" "Cần Thơ" OR "Hải Phòng" OR "Nha Trang" 2026
+"báo giá thiết kế biệt thự" "tân cổ điển" OR "hiện đại" OR "Indochine" 2026
+"tỷ lệ quy đổi diện tích" "xây nhà trọn gói" móng mái tầng hầm
+
+# --- 3. Home Renovation & Itemized Trade Rates ---
+inurl:bao-gia "sửa chữa nhà" OR "cải tạo nhà" trọn gói 2026
+inurl:don-gia "cải tạo nhà" phá dỡ xây tô ốp lát 2026
+"báo giá cải tạo nhà phố cũ" TPHCM OR "Hà Nội" 2026
+"báo giá cải tạo căn hộ chung cư" trọn gói 2026
+"báo giá trần thạch cao" "Vĩnh Tường" 2026 "m2"
+"báo giá sơn nước" "bả matit" nội thất ngoại thất 2026
+"báo giá chống thấm" sân thượng WC 2026
+"báo giá cửa nhôm Xingfa" 2026 "VNĐ/m2"
+"báo giá sàn gỗ công nghiệp" thi công hoàn thiện 2026
+"báo giá thi công điện nước âm tường" nhà phố 2026
+
+# --- 4. English-Language Cost Reports & International Firms ---
+"Vietnam" "fit out cost guide" 2025 OR 2026 "USD" sqm
+"Vietnam" "construction cost report" OR "cost handbook" 2025 OR 2026
+"Ho Chi Minh City" "Hanoi" office fit out cost per sqm
+"Vietnam architecture studio" "Ho Chi Minh City" OR "Hanoi" OR "Da Nang" portfolio
+"Vietnam interior design company" "turnkey" commercial residential
+
+# --- 5. Vietnamese Company Directories & Portals (High Yield) ---
+site:trangvangvietnam.com/categories "thiết kế nội thất"
+site:trangvangvietnam.com/categories "công ty xây dựng"
+site:trangvangvietnam.com/categories "thiết kế xây dựng"
+site:trangvangvietnam.com/categories "xây dựng dân dụng"
+site:trangvangvietnam.com/listings "kiến trúc" "xây dựng"
+site:trangvangvietnam.com/listings "nội thất" "thi công"
+site:archdaily.com "Vietnam" architecture studio
+site:tapchikientruc.com.vn "công ty" OR "văn phòng kiến trúc"
+site:kienviet.net "văn phòng" OR "studio" kiến trúc
+site:ashui.com "kiến trúc" "công ty" "Việt Nam"
+site:happynest.vn "đơn vị thiết kế" OR "công ty kiến trúc"
+site:vnr500.vn "ngành Xây dựng" 2025 OR 2026
