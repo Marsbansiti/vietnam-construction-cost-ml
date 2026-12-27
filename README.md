@@ -21,13 +21,17 @@ Vietnam Construction Cost ML is a **Python research and machine learning project
 
 ### Data sources behind the project
 
-Rather than using synthetic prices, the dataset combines **primary published rate cards** from **22 Vietnamese firms and real estate advisories** alongside **institutional quarterly benchmarks**:
+Rather than using synthetic prices, the dataset combines **primary published rate cards** from **22 Vietnamese firms and real estate advisories** alongside **institutional quarterly benchmarks**. Here are the **5 major cost-estimator sources**:
 
-- **DLS Consultant — Quarterly Cost Report Q1 2026:** Private construction labour wages (`VND/day`, 10 trades × 4 quarters), 29 Q1 2026 material/MEP prices and 31 building construction costs (`Mil VND/m²`).
-- **Cushman & Wakefield — Vietnam Office Fit Out Cost Guide (March 2026):** Hanoi (`USD 678/m²`) and Ho Chi Minh City (`USD 657/m²`) office fit-out averages against APAC peers.
-- **Vietnamese Design-Build & Renovation Firms:** Published 2025–2026 schedules from AKITEK, Gia Bảo Group, Kiến trúc Mai Việt, NEOHouse JSC, SBS HOUSE, Hometalk, ATZ Luxury, Thiết Kế Nhà 365, AKISA, Royal Palace Design, Đại Phong Group, Nội Thất Điểm Nhấn, Ngôi Nhà Hoàn Hảo Cons, Xây Dựng Nhân Thủy, An Mộc, Hùng Anh Groups, TDA CARE, Xây Dựng Nguyên, Thạch Cao Hoàng Gia Phát, Huynchi, AIC JSC and RED Interior Design.
+| # | Source | Scope & Coverage | Link |
+| --- | --- | --- | --- |
+| 1 | **DLS Consultant (Q1 2026)** | Institutional build costs (31 types × 4 quarters), 10 labour trades & 29 material/MEP prices | [Quarterly Cost Report 2026Q1 (PDF)](https://dlsconsultant.com/wp-content/uploads/2026/06/DLS-Quarterly-Cost-Report-2026Q1-published.pdf) |
+| 2 | **Cushman & Wakefield (Mar 2026)** | APAC commercial office fit-out benchmarks (Hanoi `USD 678/m²`, HCMC `USD 657/m²`) | [Vietnam Fit Out Cost Guide](https://cw-prod-amrgws-a-cd.cushwake.com/en/vietnam/news/2026/03/vietnam-fit-out-cost-guide) |
+| 3 | **AKITEK (2026)** | 10 rows: architecture, interior, rough build, turnkey house, renovation & commercial fit-out (HCMC) | [akitek.vn pricing 2026](https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026) |
+| 4 | **Kiến trúc Mai Việt (2026)** | 9 rows: townhouse/villa design fees, rough build & turnkey packages | [maiviet.vn pricing 2026](https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html) |
+| 5 | **Ngôi Nhà Hoàn Hảo Cons (2026)** | 9 rows: turnkey old-house renovation & itemized demolition, masonry, tiling, MEP (HCMC) | [ngoinhahoanhao.vn pricing 2026](https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm) |
 
-The repository also includes a Dockerized **SearXNG + Trang Vàng Việt Nam** harvester to expand discovery beyond the **410 unique domains** and **274 named companies** already collected.
+See all verified source URLs in [`docs/SOURCES.md`](docs/SOURCES.md). The repository also includes a Dockerized **SearXNG + Trang Vàng Việt Nam** harvester to expand discovery beyond the **410 unique domains** and **274 named companies** already collected.
 
 ## One townhouse, three scopes
 

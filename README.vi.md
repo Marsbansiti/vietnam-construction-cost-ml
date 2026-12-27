@@ -21,13 +21,17 @@ Vietnam Construction Cost ML là **dự án nghiên cứu và học máy bằng 
 
 ### Nguồn dữ liệu nghiên cứu
 
-Thay vì dùng dữ liệu giả lập, dự án tổng hợp **đơn giá công khai trực tiếp** từ **22 doanh nghiệp và tổ chức tư vấn tại Việt Nam** cùng **chỉ số chi phí định kỳ**:
+Thay vì dùng dữ liệu giả lập, dự án tổng hợp **đơn giá công khai trực tiếp** từ **22 doanh nghiệp và tổ chức tư vấn tại Việt Nam** cùng **chỉ số chi phí định kỳ**. Dưới đây là **5 nguồn dự toán chi phí chính**:
 
-- **DLS Consultant — Quarterly Cost Report Q1 2026:** Lương nhân công xây dựng tư nhân (`VNĐ/ngày`, 10 nghề × 4 quý), 29 đơn giá vật tư/MEP Q1 2026 và 31 suất đầu tư xây dựng (`Triệu VNĐ/m²`).
-- **Cushman & Wakefield — Vietnam Office Fit Out Cost Guide (Tháng 3/2026):** Chi phí hoàn thiện văn phòng trung bình tại Hà Nội (`USD 678/m²`) và TP.HCM (`USD 657/m²`) so với khu vực APAC.
-- **Các đơn vị thiết kế – thi công & cải tạo Việt Nam:** Bảng giá 2025–2026 từ AKITEK, Gia Bảo Group, Kiến trúc Mai Việt, NEOHouse JSC, SBS HOUSE, Hometalk, ATZ Luxury, Thiết Kế Nhà 365, AKISA, Royal Palace Design, Đại Phong Group, Nội Thất Điểm Nhấn, Ngôi Nhà Hoàn Hảo Cons, Xây Dựng Nhân Thủy, An Mộc, Hùng Anh Groups, TDA CARE, Xây Dựng Nguyên, Thạch Cao Hoàng Gia Phát, Huynchi, AIC JSC và RED Interior Design.
+| # | Nguồn | Phạm vi dữ liệu | Liên kết |
+| --- | --- | --- | --- |
+| 1 | **DLS Consultant (Q1 2026)** | Suất đầu tư 31 loại công trình × 4 quý, 10 nhóm nhân công & 29 vật tư/MEP | [Quarterly Cost Report 2026Q1 (PDF)](https://dlsconsultant.com/wp-content/uploads/2026/06/DLS-Quarterly-Cost-Report-2026Q1-published.pdf) |
+| 2 | **Cushman & Wakefield (03/2026)** | Chi phí hoàn thiện văn phòng APAC (Hà Nội `USD 678/m²`, TP.HCM `USD 657/m²`) | [Vietnam Fit Out Cost Guide](https://cw-prod-amrgws-a-cd.cushwake.com/en/vietnam/news/2026/03/vietnam-fit-out-cost-guide) |
+| 3 | **AKITEK (2026)** | 10 dòng: thiết kế kiến trúc/nội thất, phần thô, xây trọn gói, cải tạo & văn phòng (TP.HCM) | [Bảng giá akitek.vn 2026](https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026) |
+| 4 | **Kiến trúc Mai Việt (2026)** | 9 dòng: thiết kế nhà phố/biệt thự, xây thô & xây nhà trọn gói | [Bảng giá maiviet.vn 2026](https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html) |
+| 5 | **Ngôi Nhà Hoàn Hảo Cons (2026)** | 9 dòng: cải tạo nhà phố cũ trọn gói & đơn giá phá dỡ, xây tô, ốp lát, MEP (TP.HCM) | [Bảng giá ngoinhahoanhao.vn 2026](https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm) |
 
-Kho mã còn tích hợp công cụ thu thập dữ liệu Docker (**SearXNG + Trang Vàng Việt Nam**) để mở rộng vượt mốc **410 tên miền** và **274 công ty** đã thu thập.
+Xem toàn bộ URL đã xác minh tại [`docs/SOURCES.md`](docs/SOURCES.md). Kho mã còn tích hợp công cụ thu thập dữ liệu Docker (**SearXNG + Trang Vàng Việt Nam**) để mở rộng vượt mốc **410 tên miền** và **274 công ty** đã thu thập.
 
 ## Cùng một căn nhà phố, ba mức ngân sách
 
