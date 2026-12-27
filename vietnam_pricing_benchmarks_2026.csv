@@ -1,0 +1,114 @@
+﻿category,scope_property_type,tier_style_spec,min_rate,max_rate,unit,company_source,location,date_year,source_url
+Architecture Design,Villa / Biệt thự,Standard / Modern,250000,380000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
+Architecture Design,Townhouse / Nhà phố,General,140000,140000,VND/m2,Kiến trúc Mai Việt,Vietnam,2026,https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html
+Architecture Design,Townhouse / Nhà phố,Full Design (Arch + Interior),200000,200000,VND/m2,Kiến trúc Mai Việt,Vietnam,2026,https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html
+Architecture Design,Villa / Biệt thự,General (+50k classical),180000,180000,VND/m2,Kiến trúc Mai Việt,Vietnam,2026,https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html
+Architecture Design,Villa / Biệt thự,Full Design (Arch + Interior),280000,280000,VND/m2,Kiến trúc Mai Việt,Vietnam,2026,https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html
+Architecture Design,Villa / Biệt thự,Modern,90000,110000,VND/m2,NEOHouse JSC,HCMC / Nationwide,2026,https://neohouse.vn/don-gia-thiet-ke-biet-thu/
+Architecture Design,Villa / Biệt thự,Neoclassical,130000,145000,VND/m2,NEOHouse JSC,HCMC / Nationwide,2026,https://neohouse.vn/don-gia-thiet-ke-biet-thu/
+Architecture Design,Villa / Biệt thự,Classical,155000,170000,VND/m2,NEOHouse JSC,HCMC / Nationwide,2026,https://neohouse.vn/don-gia-thiet-ke-biet-thu/
+Architecture Design,Townhouse / Nhà phố,Arch Only (Central/North/Highlands),280000,280000,VND/m2,SBS HOUSE,Da Nang / Central & North,N/A,https://sbshouse.vn/faq/bang-gia-thiet-ke-thi-cong-nha-tai-sbs-house
+Architecture Design,Townhouse / Nhà phố,"Full Design (Arch+Int, Central/North)",350000,350000,VND/m2,SBS HOUSE,Da Nang / Central & North,N/A,https://sbshouse.vn/faq/bang-gia-thiet-ke-thi-cong-nha-tai-sbs-house
+Architecture Design,Townhouse / Nhà phố,Arch Standard / High-end (South),200000,250000,VND/m2,SBS HOUSE,HCMC / South,N/A,https://sbshouse.vn/faq/bang-gia-thiet-ke-thi-cong-nha-tai-sbs-house
+Architecture Design,Townhouse / Nhà phố,Full Design (South),400000,400000,VND/m2,SBS HOUSE,HCMC / South,N/A,https://sbshouse.vn/faq/bang-gia-thiet-ke-thi-cong-nha-tai-sbs-house
+Architecture Design,Villa / Biệt thự,Arch Only (Central/North/Highlands),350000,350000,VND/m2,SBS HOUSE,Da Nang / Central & North,N/A,https://sbshouse.vn/faq/bang-gia-thiet-ke-thi-cong-nha-tai-sbs-house
+Architecture Design,Villa / Biệt thự,Full Design (Central/North),450000,450000,VND/m2,SBS HOUSE,Da Nang / Central & North,N/A,https://sbshouse.vn/faq/bang-gia-thiet-ke-thi-cong-nha-tai-sbs-house
+Architecture Design,Townhouse / Nhà phố,Modern / Wabi Sabi / Japandi / Minimalist,200000,200000,VND/m2,Hometalk,Ho Chi Minh City,2026,https://hometalk.com.vn/bao-gia-xay-dung-tron-goi/
+Architecture Design,Townhouse / Nhà phố,Neoclassical / Indochine / Coastal,250000,250000,VND/m2,Hometalk,Ho Chi Minh City,2026,https://hometalk.com.vn/bao-gia-xay-dung-tron-goi/
+Architecture Design,Townhouse / Nhà phố,Luxury,300000,300000,VND/m2,Hometalk,Ho Chi Minh City,2026,https://hometalk.com.vn/bao-gia-xay-dung-tron-goi/
+Architecture Design,Villa / Biệt thự,Modern / Wabi Sabi / Japandi / Minimalist,250000,250000,VND/m2,Hometalk,Ho Chi Minh City,2026,https://hometalk.com.vn/bao-gia-xay-dung-tron-goi/
+Architecture Design,Villa / Biệt thự,Neoclassical / Indochine / Coastal,300000,300000,VND/m2,Hometalk,Ho Chi Minh City,2026,https://hometalk.com.vn/bao-gia-xay-dung-tron-goi/
+Architecture Design,Villa / Biệt thự,Luxury,350000,350000,VND/m2,Hometalk,Ho Chi Minh City,2026,https://hometalk.com.vn/bao-gia-xay-dung-tron-goi/
+Architecture Design,Townhouse / Nhà phố,Modern / Thai Roof,80000,120000,VND/m2,Đại Phong Group,Vietnam,N/A,https://daiphonggroup.vn/bao-gia-thiet-ke/
+Architecture Design,Villa / Biệt thự,Neoclassical / Classical,180000,250000,VND/m2,Đại Phong Group,Vietnam,N/A,https://daiphonggroup.vn/bao-gia-thiet-ke/
+Architecture Design,Townhouse / Nhà phố,Modern (1–4 facades),150000,180000,VND/m2,Royal Palace Design,Vietnam,2026,https://royalpalacedesign.vn/bao-gia-thiet-ke-noi-that
+Architecture Design,Townhouse / Nhà phố,Neoclassical (1–4 facades),180000,225000,VND/m2,Royal Palace Design,Vietnam,2026,https://royalpalacedesign.vn/bao-gia-thiet-ke-noi-that
+Architecture Design,Townhouse / Nhà phố,Classical (1–4 facades),200000,300000,VND/m2,Royal Palace Design,Vietnam,2026,https://royalpalacedesign.vn/bao-gia-thiet-ke-noi-that
+Architecture Design,Villa / Biệt thự,Modern / Luxury / Neoclassical / Classical,200000,500000,VND/m2,Royal Palace Design,Vietnam,2026,https://royalpalacedesign.vn/bao-gia-thiet-ke-noi-that
+Permit Dossier,Residential Building,Hồ sơ cấp phép dân dụng,30000,30000,VND/m2,Royal Palace Design,Vietnam,2026,https://royalpalacedesign.vn/bao-gia-thiet-ke-noi-that
+Permit Dossier,Commercial / Service Building,Hồ sơ cấp phép dịch vụ,50000,50000,VND/m2,Royal Palace Design,Vietnam,2026,https://royalpalacedesign.vn/bao-gia-thiet-ke-noi-that
+Interior Design,Apartment / Chung cư,General,200000,300000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
+Interior Design,Townhouse & Villa,General,220000,350000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
+Interior Design,Office / Showroom / Cafe,General,200000,320000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
+Interior Design,Villa / Biệt thự,Basic / Mid / High-end,120000,200000,VND/m2,NEOHouse JSC,HCMC / Nationwide,2026,https://neohouse.vn/don-gia-thiet-ke-biet-thu/
+Interior Design,Townhouse / Nhà phố,Central/North & South,200000,350000,VND/m2,SBS HOUSE,Da Nang / HCMC,N/A,https://sbshouse.vn/faq/bang-gia-thiet-ke-thi-cong-nha-tai-sbs-house
+Interior Design,Apartment / Chung cư,Modern / Minimalist,150000,220000,VND/m2,ATZ Luxury,Ho Chi Minh City,N/A,https://thietkenoithatatz.com/bao-gia-dich-vu-thiet-ke-thi-cong-noi-that-tai-tphcm/
+Interior Design,Apartment / Chung cư,Neoclassical / Indochine / Luxury,250000,350000,VND/m2,ATZ Luxury,Ho Chi Minh City,N/A,https://thietkenoithatatz.com/bao-gia-dich-vu-thiet-ke-thi-cong-noi-that-tai-tphcm/
+Interior Design,Townhouse / Nhà phố,Modern / Minimalist,180000,250000,VND/m2,ATZ Luxury,Ho Chi Minh City,N/A,https://thietkenoithatatz.com/bao-gia-dich-vu-thiet-ke-thi-cong-noi-that-tai-tphcm/
+Interior Design,Townhouse / Nhà phố,Neoclassical / Indochine / Luxury,250000,450000,VND/m2,ATZ Luxury,Ho Chi Minh City,N/A,https://thietkenoithatatz.com/bao-gia-dich-vu-thiet-ke-thi-cong-noi-that-tai-tphcm/
+Interior Design,Villa / Biệt thự,Modern / Minimalist,200000,300000,VND/m2,ATZ Luxury,Ho Chi Minh City,N/A,https://thietkenoithatatz.com/bao-gia-dich-vu-thiet-ke-thi-cong-noi-that-tai-tphcm/
+Interior Design,Villa / Biệt thự,Neoclassical / Indochine / Luxury,350000,650000,VND/m2,ATZ Luxury,Ho Chi Minh City,N/A,https://thietkenoithatatz.com/bao-gia-dich-vu-thiet-ke-thi-cong-noi-that-tai-tphcm/
+Interior Design,Apartment / Chung cư,Modern / Neoclassical / Luxury,120000,190000,VND/m2,Thiết Kế Nhà 365,Ho Chi Minh City,2026,https://thietkenha365.vn/bao-gia/bao-gia-thiet-ke-noi-that/
+Interior Design,Townhouse / Nhà phố,Modern / Neoclassical / Luxury,150000,190000,VND/m2,Thiết Kế Nhà 365,Ho Chi Minh City,2026,https://thietkenha365.vn/bao-gia/bao-gia-thiet-ke-noi-that/
+Interior Design,Villa / Biệt thự,Modern (170k) / Neoclassical (220k) / Luxury (320k),170000,320000,VND/m2,Thiết Kế Nhà 365,Ho Chi Minh City,2026,https://thietkenha365.vn/bao-gia/bao-gia-thiet-ke-noi-that/
+Interior Design,Office / Văn phòng,Modern / Neoclassical,100000,200000,VND/m2,Thiết Kế Nhà 365,Ho Chi Minh City,2026,https://thietkenha365.vn/bao-gia/bao-gia-thiet-ke-noi-that/
+Interior Design,High-end Interior,General,150000,200000,VND/m2,Đại Phong Group,Vietnam,N/A,https://daiphonggroup.vn/bao-gia-thiet-ke/
+Interior Design,Apartment / Townhouse,Modern (150k) / Neoclassical (180k) / Indochine (250k),150000,250000,VND/m2,Royal Palace Design,Vietnam,2026,https://royalpalacedesign.vn/bao-gia-thiet-ke-noi-that
+Interior Design,Hotel / Resort,Modern,200000,200000,VND/m2,Royal Palace Design,Vietnam,2026,https://royalpalacedesign.vn/bao-gia-thiet-ke-noi-that
+Interior Design,Cafe / Quán cafe,By area (<60m2: 180-250k; >700m2: 80k),80000,250000,VND/m2,Nội Thất Điểm Nhấn,Vietnam,2026,https://noithatdiemnhan.vn/bao-gia-thiet-ke-thi-cong-quan-cafe/
+Rough Construction,Residential (House/Villa),Phần thô + nhân công hoàn thiện,3600000,4100000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
+Rough Construction,Level 4 House / Nhà cấp 4,Standard,3450000,3800000,VND/m2,Gia Bảo Group,Ho Chi Minh City,2026,https://giabaogroup.vn/bao-gia/
+Rough Construction,Townhouse / Nhà phố,Modern,3500000,3900000,VND/m2,Gia Bảo Group,Ho Chi Minh City,2026,https://giabaogroup.vn/bao-gia/
+Rough Construction,Townhouse / Nhà phố,Neoclassical,3800000,4100000,VND/m2,Gia Bảo Group,Ho Chi Minh City,2026,https://giabaogroup.vn/bao-gia/
+Rough Construction,Villa / Biệt thự,Modern / Neoclassical / Classical,3900000,4300000,VND/m2,Gia Bảo Group,Ho Chi Minh City,2026,https://giabaogroup.vn/bao-gia/
+Rough Construction,Residential,General,3350000,3800000,VND/m2,Kiến trúc Mai Việt,Vietnam,2026,https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html
+Turnkey Construction,Townhouse / Nhà phố,Standard (Tiêu chuẩn),5800000,6800000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
+Turnkey Construction,Villa / High-end,Premium / Biệt thự,7200000,9800000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
+Turnkey Construction,Townhouse 1–2 Facades,Average (Trung bình),5050000,5500000,VND/m2,Gia Bảo Group,Ho Chi Minh City,2026,https://giabaogroup.vn/bao-gia/
+Turnkey Construction,Townhouse / Neoclassical,Upper-Average (Trung bình khá),5550000,5950000,VND/m2,Gia Bảo Group,Ho Chi Minh City,2026,https://giabaogroup.vn/bao-gia/
+Turnkey Construction,Townhouse / Villa,Good+ (Khá +),6050000,6950000,VND/m2,Gia Bảo Group,Ho Chi Minh City,2026,https://giabaogroup.vn/bao-gia/
+Turnkey Construction,Level 4 House / Nhà cấp 4,Standard (Phổ thông),4550000,4550000,VND/m2,Kiến trúc Mai Việt,Vietnam,2026,https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html
+Turnkey Construction,Townhouse / Nhà phố,Standard (Phổ thông),5000000,5500000,VND/m2,Kiến trúc Mai Việt,Vietnam,2026,https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html
+Turnkey Construction,Townhouse / Nhà phố,Mid / High-end,5600000,6000000,VND/m2,Kiến trúc Mai Việt,Vietnam,2026,https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html
+Turnkey Construction,Villa / Biệt thự,Basic,6500000,6500000,VND/m2,Kiến trúc Mai Việt,Vietnam,2026,https://maiviet.vn/bao-gia/thiet-ke-xay-dung-tron-goi.html
+Turnkey Construction,Townhouse Modern/Minimalist/Japandi,Economy / Standard / Enhanced,5800000,6600000,VND/m2,Hometalk,Ho Chi Minh City,2026,https://hometalk.com.vn/bao-gia-xay-dung-tron-goi/
+Turnkey Construction,Townhouse Neoclassical/Indochine/Luxury,Economy / Standard / Enhanced,6200000,7000000,VND/m2,Hometalk,Ho Chi Minh City,2026,https://hometalk.com.vn/bao-gia-xay-dung-tron-goi/
+Turnkey Construction,Villa Modern/Minimalist/Japandi,Economy / Standard / Enhanced,6200000,7000000,VND/m2,Hometalk,Ho Chi Minh City,2026,https://hometalk.com.vn/bao-gia-xay-dung-tron-goi/
+Turnkey Renovation,Old House / Apartment,Full renovation,3200000,6500000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
+Turnkey Renovation,Old Townhouse,Basic renovation,2400000,2400000,VND/m2,Ngôi Nhà Hoàn Hảo Cons,Ho Chi Minh City,2026,https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm
+Turnkey Renovation,Old Townhouse,Comprehensive renovation,3800000,3800000,VND/m2,Ngôi Nhà Hoàn Hảo Cons,Ho Chi Minh City,2026,https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm
+Turnkey Renovation,Old Townhouse,Floor raising + structural reinforcement,5200000,5200000,VND/m2,Ngôi Nhà Hoàn Hảo Cons,Ho Chi Minh City,2026,https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm
+Turnkey Renovation,Residential House,Basic / Mid / High-end,3200000,7000000,VND/m2,Công Ty Xây Dựng Nguyên,Da Nang,2026,https://xaydungnguyen.com/don-gia-sua-chua-nha-cai-tao-nha-tron-goi-tai-da-nang-moi-nhat-2026/
+Interior Execution (Turnkey),Residential (Direct Factory),All tiers,3500000,7500000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
+Interior Execution (Turnkey),Apartment 1BR (35–50m2),Basic (MDF) / Std (An Cường) / High (Acrylic/Wood),65000000,175000000,VND/unit,AKISA,Hanoi / North,2026,https://akisa.vn/thi-cong-noi-that
+Interior Execution (Turnkey),Apartment 2BR (55–75m2),Basic (MDF) / Std (An Cường) / High (Acrylic/Wood),105000000,280000000,VND/unit,AKISA,Hanoi / North,2026,https://akisa.vn/thi-cong-noi-that
+Interior Execution (Turnkey),Apartment Studio / 1BR,Turnkey interior package,85000000,155000000,VND/unit,ATZ Luxury,Ho Chi Minh City,N/A,https://thietkenoithatatz.com/bao-gia-dich-vu-thiet-ke-thi-cong-noi-that-tai-tphcm/
+Interior Execution (Turnkey),Apartment 2BR,Turnkey interior package,135000000,240000000,VND/unit,ATZ Luxury,Ho Chi Minh City,N/A,https://thietkenoithatatz.com/bao-gia-dich-vu-thiet-ke-thi-cong-noi-that-tai-tphcm/
+Interior Execution (Turnkey),Apartments / Townhouses / Villas,Basic to Premium,5000000,15000000,VND/m2,AIC JSC,HCMC / Hanoi,2026,https://aicjsc.com/en/insights/cost-guide/
+Carpentry / Joinery,Wardrobe (MDF moisture-resistant Melamine),Standard,2000000,2200000,VND/m2,Xây Dựng Nhất Tín,Vietnam,2026,https://xaydungnhattin.com/bang-bao-gia-noi-that/
+Carpentry / Joinery,Study Desk / Vanity (MDF Melamine),Standard,2000000,2000000,VND/md,Xây Dựng Nhất Tín,Vietnam,2026,https://xaydungnhattin.com/bang-bao-gia-noi-that/
+Renovation Trade - Demolition,Brick wall 100mm + debris haul,Labor + haul,180000,280000,VND/m2,Ngôi Nhà Hoàn Hảo Cons,Ho Chi Minh City,2026,https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm
+Renovation Trade - Demolition,Brick wall 100mm demolition,Labor,90000,90000,VND/m2,Xây Dựng Nhân Thủy,Ho Chi Minh City,2026-12,https://xaydungnhanthuy.com/sua-nha/bao-gia
+Renovation Trade - Demolition,Brick wall 200mm demolition,Labor,160000,160000,VND/m2,Xây Dựng Nhân Thủy,Ho Chi Minh City,2026-12,https://xaydungnhanthuy.com/sua-nha/bao-gia
+Renovation Trade - Demolition,Old floor tile chipping,Labor,85000,85000,VND/m2,Xây Dựng Nhân Thủy,Ho Chi Minh City,2026-12,https://xaydungnhanthuy.com/sua-nha/bao-gia
+Renovation Trade - Demolition,RC floor slab cut 100–120mm,Specialized,850000,850000,VND/m2,Xây Dựng Nhân Thủy,Ho Chi Minh City,2026-12,https://xaydungnhanthuy.com/sua-nha/bao-gia
+Renovation Trade - Demolition,Wall 110mm (incl. door frame),Turnkey,190000,190000,VND/m2,Hùng Anh Groups,Hanoi / North,2026,https://hunganhgroups.vn/don-gia-cai-tao-nha/
+Renovation Trade - Demolition,Wall 220mm (incl. door frame),Turnkey,350000,350000,VND/m2,Hùng Anh Groups,Hanoi / North,2026,https://hunganhgroups.vn/don-gia-cai-tao-nha/
+Renovation Trade - Demolition,Debris hauling,Per m3,450000,650000,VND/m3,Hùng Anh Groups,Hanoi / North,2026,https://hunganhgroups.vn/don-gia-cai-tao-nha/
+Renovation Trade - Brickwork,100mm hollow brick + 2-side plaster,Supply + Labor,420000,540000,VND/m2,Ngôi Nhà Hoàn Hảo Cons,Ho Chi Minh City,2026,https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm
+Renovation Trade - Brickwork,100mm hollow brick + 2-side plaster,Supply + Labor,520000,520000,VND/m2,Xây Dựng Nhân Thủy,Ho Chi Minh City,2026-12,https://xaydungnhanthuy.com/sua-nha/bao-gia
+Renovation Trade - Brickwork,200mm hollow brick + 2-side plaster,Supply + Labor,740000,740000,VND/m2,Xây Dựng Nhân Thủy,Ho Chi Minh City,2026-12,https://xaydungnhanthuy.com/sua-nha/bao-gia
+Renovation Trade - Brickwork,110mm hollow brick wall,Supply + Labor,320000,320000,VND/m2,Hùng Anh Groups,Hanoi / North,2026,https://hunganhgroups.vn/don-gia-cai-tao-nha/
+Renovation Trade - Brickwork,220mm brick wall,Supply + Labor,500000,500000,VND/m2,Hùng Anh Groups,Hanoi / North,2026,https://hunganhgroups.vn/don-gia-cai-tao-nha/
+Renovation Trade - Brickwork,100mm Tuynel brick (Material + Labor),130k mat + 55k lab,185000,185000,VND/m2,TDA CARE,Ho Chi Minh City,2026,https://tda.vn/care/bang-gia/
+Renovation Trade - Structural,RC floor slab M250 100mm (1-layer / 2-layer D10),Supply + Labor,1150000,1450000,VND/m2,Xây Dựng Nhân Thủy,Ho Chi Minh City,2026-12,https://xaydungnhanthuy.com/sua-nha/bao-gia
+Renovation Trade - Plastering,Interior plastering,Supply + Labor,150000,180000,VND/m2,An Mộc Construction,Ho Chi Minh City,2026,https://anmoc.com.vn/don-gia-sua-chua-cai-tao-nha/
+Renovation Trade - Tiling,Granite floor / wall tiling,Supply + Labor,220000,320000,VND/m2,Ngôi Nhà Hoàn Hảo Cons,Ho Chi Minh City,2026,https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm
+Renovation Trade - Tiling,WC / Floor tiling,Labor,180000,420000,VND/m2,Công Ty Xây Dựng Nguyên,Da Nang,2026,https://xaydungnguyen.com/don-gia-sua-chua-nha-cai-tao-nha-tron-goi-tai-da-nang-moi-nhat-2026/
+Renovation Trade - Waterproofing,Rooftop / Terrace / Bathroom,Supply + Labor,280000,450000,VND/m2,Ngôi Nhà Hoàn Hảo Cons,Ho Chi Minh City,2026,https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm
+Renovation Trade - Ceiling,Flat gypsum (Vĩnh Tường frame + Gyproc),Supply + Labor,155000,220000,VND/m2,Thạch Cao Hoàng Gia Phát,Vietnam,2026,https://thachcaohoanggiaphat.com/bao-gia-tran-thach-cao-2026/
+Renovation Trade - Ceiling,Stepped 1–2 level gypsum (Vĩnh Tường),Supply + Labor,160000,250000,VND/m2,Thạch Cao Hoàng Gia Phát,Vietnam,2026,https://thachcaohoanggiaphat.com/bao-gia-tran-thach-cao-2026/
+Renovation Trade - Ceiling,Artistic stepped gypsum ceiling,Premium,220000,400000,VND/m2,Thạch Cao Hoàng Gia Phát,Vietnam,2026,https://thachcaohoanggiaphat.com/bao-gia-tran-thach-cao-2026/
+Renovation Trade - Painting,Putty + 2-coat interior emulsion,Supply + Labor,75000,115000,VND/m2,Ngôi Nhà Hoàn Hảo Cons,Ho Chi Minh City,2026,https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm
+Renovation Trade - Painting,Interior / Exterior paint,Supply + Labor,55000,145000,VND/m2,Công Ty Xây Dựng Nguyên,Da Nang,2026,https://xaydungnguyen.com/don-gia-sua-chua-nha-cai-tao-nha-tron-goi-tai-da-nang-moi-nhat-2026/
+Renovation Trade - MEP,Full concealed electrical & plumbing rewiring,Turnkey per floor m2,320000,480000,VND/m2,Ngôi Nhà Hoàn Hảo Cons,Ho Chi Minh City,2026,https://ngoinhahoanhao.vn/bao-gia-cai-tao-nha-pho-cu-tphcm
+Renovation Trade - Doors,Xingfa aluminum glass door,Supply + Install,2200000,3000000,VND/m2,An Mộc Construction,Ho Chi Minh City,2026,https://anmoc.com.vn/don-gia-sua-chua-cai-tao-nha/
+Commercial Fit-Out (Office),Grade A/Average APAC Benchmark,Hanoi average,678,678,USD/m2,Cushman & Wakefield,Hanoi,2026-03,https://cw-prod-amrgws-a-cd.cushwake.com/en/vietnam/news/2026/03/vietnam-fit-out-cost-guide
+Commercial Fit-Out (Office),Grade A/Average APAC Benchmark,Ho Chi Minh City average,657,657,USD/m2,Cushman & Wakefield,Ho Chi Minh City,2026-03,https://cw-prod-amrgws-a-cd.cushwake.com/en/vietnam/news/2026/03/vietnam-fit-out-cost-guide
+Commercial Fit-Out (Office),Bronze / Silver / Gold,Functional to Experience-led,250,700,USD/m2,Huynchi,HCMC / Hanoi,2026,https://huynchi.com/insights/office-fit-out-costs/
+Commercial Fit-Out (Office),FDI & Corporate Grade B+ to A,4M–12M VND/m2,4000000,12000000,VND/m2,AIC JSC,HCMC / Hanoi,2026,https://aicjsc.com/en/insights/cost-guide/
+Commercial Fit-Out (Office),Basic / Mid-range / High-end,155–385+ USD/m2,4000000,10000000,VND/m2,RED Interior Design & Architecture,HCMC / Hanoi,2026-12,https://iredyou.com/news/office-fit-out/
+Commercial Fit-Out (Office),New Office Construction Average,Hanoi / HCMC,652,672,USD/m2,VnEconomy (citing report),HCMC / Hanoi,2025/2026,https://en.vneconomy.vn/hanoi-among-asia-pacifics-cheapest-markets-for-office-construction.htm
+Commercial Renovation (Office),Upgrade & Renovate Existing Office,HCMC ($340) / Hanoi ($352),340,352,USD/m2,VnEconomy (citing report),HCMC / Hanoi,2025/2026,https://en.vneconomy.vn/hanoi-among-asia-pacifics-cheapest-markets-for-office-construction.htm
+Commercial Fit-Out (Cafe/F&B),Turnkey Cafe Build,Small (<60m2) to Large (>100m2),2000000,4200000,VND/m2,Nội Thất Điểm Nhấn,Vietnam,2026,https://noithatdiemnhan.vn/bao-gia-thiet-ke-thi-cong-quan-cafe/
+Commercial Fit-Out (Cafe/F&B),Cafe / Restaurant / Office,Turnkey execution,3800000,8500000,VND/m2,AKITEK,Ho Chi Minh City,2026,https://akitek.vn/bao-gia-thiet-ke-thi-cong-2026
