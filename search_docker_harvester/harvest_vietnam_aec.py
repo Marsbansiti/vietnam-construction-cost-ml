@@ -25,3 +25,11 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; VietnamAECCostResearch/1.0)"
 }
+
+TRANG_VANG_CATEGORIES = [
+    ("Interior Design & Build", "https://trangvangvietnam.com/categories/131910/thiet-ke-noi-that-cong-ty-thiet-ke-va-thi-cong-noi-that.html"),
+    ("Construction Companies", "https://trangvangvietnam.com/categories/319435/xay-dung-cong-ty-xay-dung.html"),
+    ("Civil Construction", "https://trangvangvietnam.com/categories/92210/xay-dung-dan-dung.html"),
+    ("Design Consulting", "https://trangvangvietnam.com/categories/37160/thiet-ke-xay-dung-cong-ty-tu-van-thiet-ke-xay-dung.html"),
+    ("General Contractors", "https://trangvangvietnam.com/tagclass/20069160/thau-xay-dung-tong-hop.html"),
+]
