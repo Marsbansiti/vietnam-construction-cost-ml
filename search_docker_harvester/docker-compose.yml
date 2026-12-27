@@ -1,0 +1,25 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: vn_aec_searxng
+    ports:
+      - "8080:8080"
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+    volumes:
+      - ./searxng_settings.yml:/etc/searxng/settings.yml:ro
+    restart: unless-stopped
+
+  harvester:
+    build: .
+    container_name: vn_aec_harvester
+    depends_on:
+      - searxng
+    environment:
+      - SEARXNG_URL=http://searxng:8080
+      - TARGET_COMPANIES=1500
+      - DELAY_SEC=1.2
+    volumes:
+      - ./output:/app/output
+      - ./dorks_vietnam_aec.txt:/app/dorks_vietnam_aec.txt:ro
+    command: ["python", "harvest_vietnam_aec.py"]
