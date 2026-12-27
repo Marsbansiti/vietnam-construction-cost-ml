@@ -33,3 +33,8 @@ TRANG_VANG_CATEGORIES = [
     ("Design Consulting", "https://trangvangvietnam.com/categories/37160/thiet-ke-xay-dung-cong-ty-tu-van-thiet-ke-xay-dung.html"),
     ("General Contractors", "https://trangvangvietnam.com/tagclass/20069160/thau-xay-dung-tong-hop.html"),
 ]
+
+SKIP_DOMAINS = {
+    "facebook.com", "youtube.com", "tiktok.com", "instagram.com",
+    "pinterest.com", "linkedin.com", "wikipedia.org", "shopee.vn", "lazada.vn"
+}
