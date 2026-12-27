@@ -85,3 +85,40 @@ def harvest_searxng(dorks: list[str], domains: dict) -> None:
                 print(f"[SearXNG] warn ({dork[:40]} p{page}): {exc}")
                 break
             time.sleep(DELAY_SEC)
+
+
+def harvest_trang_vang(companies: dict, max_pages_per_cat: int = 20) -> None:
+    session = requests.Session()
+    for cat_name, base_url in TRANG_VANG_CATEGORIES:
+        for page in range(1, max_pages_per_cat + 1):
+            if len(companies) >= TARGET_COMPANIES:
+                return
+            url = base_url if page == 1 else f"{base_url}?page={page}"
+            try:
+                resp = session.get(url, headers=HEADERS, timeout=20)
+                if resp.status_code != 200:
+                    break
+                soup = BeautifulSoup(resp.text, "lxml")
+                links = soup.select("a[href*='/listings/']")
+                added = 0
+                for a in links:
+                    name = re.sub(r"\s+", " ", a.get_text(strip=True))
+                    href = urllib.parse.urljoin(base_url, a.get("href", ""))
+                    if len(name) < 5 or "/listings/" not in href:
+                        continue
+                    key = name.lower()
+                    if key not in companies:
+                        companies[key] = {
+                            "company_name": name[:160],
+                            "category": cat_name,
+                            "listing_url": href,
+                            "source_page": url,
+                        }
+                        added += 1
+                print(f"[TrangVang] {cat_name} p{page}: +{added} (total={len(companies)})")
+                if added == 0:
+                    break
+            except Exception as exc:
+                print(f"[TrangVang] warn ({url}): {exc}")
+                break
+            time.sleep(DELAY_SEC)
